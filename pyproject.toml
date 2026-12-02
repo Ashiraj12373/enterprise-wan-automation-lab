@@ -1,0 +1,12 @@
+[project]
+name = "enterprise-wan-automation-lab"
+version = "1.0.0"
+description = "Cisco IOS-style multi-site network configuration generator and topology validator"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100

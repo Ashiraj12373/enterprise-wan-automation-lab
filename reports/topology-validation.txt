@@ -1,0 +1,134 @@
+Topology: Three-site enterprise WAN
+Devices: 7 | Automated checks: 130
+PASS  inventory_present - 7 devices defined
+PASS  hostnames_unique - Device hostnames must be unique
+PASS  EDGE-HQ_interface_names_unique - Physical interface names are unique
+PASS  EDGE-HQ_GigabitEthernet0/0_address_valid - 10.0.0.1/30 is valid
+PASS  EDGE-HQ_GigabitEthernet0/0_address_unique - 10.0.0.1 is unique
+PASS  EDGE-HQ_GigabitEthernet0/1_address_valid - 10.0.0.5/30 is valid
+PASS  EDGE-HQ_GigabitEthernet0/1_address_unique - 10.0.0.5 is unique
+PASS  EDGE-HQ_GigabitEthernet0/2_address_valid - 10.0.12.1/30 is valid
+PASS  EDGE-HQ_GigabitEthernet0/2_address_unique - 10.0.12.1 is unique
+PASS  EDGE-HQ_GigabitEthernet0/3_address_valid - 10.0.13.1/30 is valid
+PASS  EDGE-HQ_GigabitEthernet0/3_address_unique - 10.0.13.1 is unique
+PASS  EDGE-HQ_GigabitEthernet0/4_address_valid - 198.51.100.2/30 is valid
+PASS  EDGE-HQ_GigabitEthernet0/4_address_unique - 198.51.100.2 is unique
+PASS  EDGE-HQ_GigabitEthernet0/5_address_valid - 10.0.0.9/30 is valid
+PASS  EDGE-HQ_GigabitEthernet0/5_address_unique - 10.0.0.9 is unique
+PASS  EDGE-HQ_GigabitEthernet0/6_address_valid - 10.0.0.13/30 is valid
+PASS  EDGE-HQ_GigabitEthernet0/6_address_unique - 10.0.0.13 is unique
+PASS  EDGE-HQ_ospf_router_id - Router ID 10.255.0.1 is valid
+PASS  EDGE-HQ_ospf_interfaces_present - At least one routed interface or SVI participates in OSPF
+PASS  EDGE-HQ_bgp_asn_valid - Local ASN: 65010
+PASS  EDGE-HQ_bgp_neighbor_198.51.100.1_connected - Neighbor 198.51.100.1 must be on a directly connected interface subnet
+PASS  EDGE-HQ_bgp_neighbor_198.51.100.1_asn - Remote ASN: 64501
+PASS  EDGE-HQ_bgp_prefix_10.10.10.0/24 - Advertised prefix 10.10.10.0/24 is canonical
+PASS  EDGE-HQ_bgp_prefix_10.10.20.0/24 - Advertised prefix 10.10.20.0/24 is canonical
+PASS  EDGE-HQ_bgp_prefix_10.10.30.0/24 - Advertised prefix 10.10.30.0/24 is canonical
+PASS  EDGE-HQ_bgp_prefix_10.20.1.0/24 - Advertised prefix 10.20.1.0/24 is canonical
+PASS  EDGE-HQ_bgp_prefix_10.20.2.0/24 - Advertised prefix 10.20.2.0/24 is canonical
+PASS  EDGE-HQ_vlan_ids_unique - 0 VLANs defined
+PASS  EDGE-HQ_svi_vlan_unique - One SVI per VLAN on each switch
+PASS  BRANCH-01_interface_names_unique - Physical interface names are unique
+PASS  BRANCH-01_GigabitEthernet0/0_address_valid - 10.0.12.2/30 is valid
+PASS  BRANCH-01_GigabitEthernet0/0_address_unique - 10.0.12.2 is unique
+PASS  BRANCH-01_GigabitEthernet0/1_address_valid - 10.20.1.1/24 is valid
+PASS  BRANCH-01_GigabitEthernet0/1_address_unique - 10.20.1.1 is unique
+PASS  BRANCH-01_ospf_router_id - Router ID 10.255.0.11 is valid
+PASS  BRANCH-01_ospf_interfaces_present - At least one routed interface or SVI participates in OSPF
+PASS  BRANCH-01_vlan_ids_unique - 0 VLANs defined
+PASS  BRANCH-01_svi_vlan_unique - One SVI per VLAN on each switch
+PASS  BRANCH-02_interface_names_unique - Physical interface names are unique
+PASS  BRANCH-02_GigabitEthernet0/0_address_valid - 10.0.13.2/30 is valid
+PASS  BRANCH-02_GigabitEthernet0/0_address_unique - 10.0.13.2 is unique
+PASS  BRANCH-02_GigabitEthernet0/1_address_valid - 10.20.2.1/24 is valid
+PASS  BRANCH-02_GigabitEthernet0/1_address_unique - 10.20.2.1 is unique
+PASS  BRANCH-02_ospf_router_id - Router ID 10.255.0.12 is valid
+PASS  BRANCH-02_ospf_interfaces_present - At least one routed interface or SVI participates in OSPF
+PASS  BRANCH-02_vlan_ids_unique - 0 VLANs defined
+PASS  BRANCH-02_svi_vlan_unique - One SVI per VLAN on each switch
+PASS  DIST-HQ-A_interface_names_unique - Physical interface names are unique
+PASS  DIST-HQ-A_GigabitEthernet1/0/47_address_valid - 10.0.0.2/30 is valid
+PASS  DIST-HQ-A_GigabitEthernet1/0/47_address_unique - 10.0.0.2 is unique
+PASS  DIST-HQ-A_GigabitEthernet1/0/48_address_valid - 10.0.0.6/30 is valid
+PASS  DIST-HQ-A_GigabitEthernet1/0/48_address_unique - 10.0.0.6 is unique
+PASS  DIST-HQ-A_ospf_router_id - Router ID 10.255.0.2 is valid
+PASS  DIST-HQ-A_ospf_interfaces_present - At least one routed interface or SVI participates in OSPF
+PASS  DIST-HQ-A_vlan_ids_unique - 3 VLANs defined
+PASS  DIST-HQ-A_vlan_10_range - VLAN ID 10 must be in 1..4094
+PASS  DIST-HQ-A_vlan_20_range - VLAN ID 20 must be in 1..4094
+PASS  DIST-HQ-A_vlan_30_range - VLAN ID 30 must be in 1..4094
+PASS  DIST-HQ-A_GigabitEthernet1/0/1_trunk_vlan_policy - Allowed VLANs [10, 20, 30]; undefined VLANs []
+PASS  DIST-HQ-A_GigabitEthernet1/0/2_trunk_vlan_policy - Allowed VLANs [10, 20, 30]; undefined VLANs []
+PASS  DIST-HQ-A_svi_vlan_unique - One SVI per VLAN on each switch
+PASS  DIST-HQ-A_vlan10_svi_valid - SVI 10.10.10.2/24 and HSRP VIP 10.10.10.1 parse correctly
+PASS  DIST-HQ-A_vlan10_vip_in_subnet - HSRP VIP 10.10.10.1 must be in 10.10.10.0/24 and differ from SVI address
+PASS  DIST-HQ-A_vlan10_svi_ip_unique - SVI IP 10.10.10.2 is unique
+PASS  DIST-HQ-A_vlan10_hsrp_group_valid - HSRP group: 10
+PASS  DIST-HQ-A_vlan20_svi_valid - SVI 10.10.20.2/24 and HSRP VIP 10.10.20.1 parse correctly
+PASS  DIST-HQ-A_vlan20_vip_in_subnet - HSRP VIP 10.10.20.1 must be in 10.10.20.0/24 and differ from SVI address
+PASS  DIST-HQ-A_vlan20_svi_ip_unique - SVI IP 10.10.20.2 is unique
+PASS  DIST-HQ-A_vlan20_hsrp_group_valid - HSRP group: 20
+PASS  DIST-HQ-A_vlan30_svi_valid - SVI 10.10.30.2/24 and HSRP VIP 10.10.30.1 parse correctly
+PASS  DIST-HQ-A_vlan30_vip_in_subnet - HSRP VIP 10.10.30.1 must be in 10.10.30.0/24 and differ from SVI address
+PASS  DIST-HQ-A_vlan30_svi_ip_unique - SVI IP 10.10.30.2 is unique
+PASS  DIST-HQ-A_vlan30_hsrp_group_valid - HSRP group: 30
+PASS  DIST-HQ-B_interface_names_unique - Physical interface names are unique
+PASS  DIST-HQ-B_GigabitEthernet1/0/47_address_valid - 10.0.0.10/30 is valid
+PASS  DIST-HQ-B_GigabitEthernet1/0/47_address_unique - 10.0.0.10 is unique
+PASS  DIST-HQ-B_GigabitEthernet1/0/48_address_valid - 10.0.0.14/30 is valid
+PASS  DIST-HQ-B_GigabitEthernet1/0/48_address_unique - 10.0.0.14 is unique
+PASS  DIST-HQ-B_ospf_router_id - Router ID 10.255.0.3 is valid
+PASS  DIST-HQ-B_ospf_interfaces_present - At least one routed interface or SVI participates in OSPF
+PASS  DIST-HQ-B_vlan_ids_unique - 3 VLANs defined
+PASS  DIST-HQ-B_vlan_10_range - VLAN ID 10 must be in 1..4094
+PASS  DIST-HQ-B_vlan_20_range - VLAN ID 20 must be in 1..4094
+PASS  DIST-HQ-B_vlan_30_range - VLAN ID 30 must be in 1..4094
+PASS  DIST-HQ-B_GigabitEthernet1/0/1_trunk_vlan_policy - Allowed VLANs [10, 20, 30]; undefined VLANs []
+PASS  DIST-HQ-B_GigabitEthernet1/0/2_trunk_vlan_policy - Allowed VLANs [10, 20, 30]; undefined VLANs []
+PASS  DIST-HQ-B_svi_vlan_unique - One SVI per VLAN on each switch
+PASS  DIST-HQ-B_vlan10_svi_valid - SVI 10.10.10.3/24 and HSRP VIP 10.10.10.1 parse correctly
+PASS  DIST-HQ-B_vlan10_vip_in_subnet - HSRP VIP 10.10.10.1 must be in 10.10.10.0/24 and differ from SVI address
+PASS  DIST-HQ-B_vlan10_svi_ip_unique - SVI IP 10.10.10.3 is unique
+PASS  DIST-HQ-B_vlan10_hsrp_group_valid - HSRP group: 10
+PASS  DIST-HQ-B_vlan20_svi_valid - SVI 10.10.20.3/24 and HSRP VIP 10.10.20.1 parse correctly
+PASS  DIST-HQ-B_vlan20_vip_in_subnet - HSRP VIP 10.10.20.1 must be in 10.10.20.0/24 and differ from SVI address
+PASS  DIST-HQ-B_vlan20_svi_ip_unique - SVI IP 10.10.20.3 is unique
+PASS  DIST-HQ-B_vlan20_hsrp_group_valid - HSRP group: 20
+PASS  DIST-HQ-B_vlan30_svi_valid - SVI 10.10.30.3/24 and HSRP VIP 10.10.30.1 parse correctly
+PASS  DIST-HQ-B_vlan30_vip_in_subnet - HSRP VIP 10.10.30.1 must be in 10.10.30.0/24 and differ from SVI address
+PASS  DIST-HQ-B_vlan30_svi_ip_unique - SVI IP 10.10.30.3 is unique
+PASS  DIST-HQ-B_vlan30_hsrp_group_valid - HSRP group: 30
+PASS  ACCESS-BRANCH-01_interface_names_unique - Physical interface names are unique
+PASS  ACCESS-BRANCH-01_vlan_ids_unique - 1 VLANs defined
+PASS  ACCESS-BRANCH-01_vlan_10_range - VLAN ID 10 must be in 1..4094
+PASS  ACCESS-BRANCH-01_svi_vlan_unique - One SVI per VLAN on each switch
+PASS  ACCESS-BRANCH-01_GigabitEthernet1/0/1_access_vlan - Access VLAN 10 must exist on the switch
+PASS  ACCESS-BRANCH-01_GigabitEthernet1/0/2_access_vlan - Access VLAN 10 must exist on the switch
+PASS  ACCESS-BRANCH-01_GigabitEthernet1/0/24_access_vlan - Access VLAN 10 must exist on the switch
+PASS  ACCESS-BRANCH-02_interface_names_unique - Physical interface names are unique
+PASS  ACCESS-BRANCH-02_vlan_ids_unique - 1 VLANs defined
+PASS  ACCESS-BRANCH-02_vlan_10_range - VLAN ID 10 must be in 1..4094
+PASS  ACCESS-BRANCH-02_svi_vlan_unique - One SVI per VLAN on each switch
+PASS  ACCESS-BRANCH-02_GigabitEthernet1/0/1_access_vlan - Access VLAN 10 must exist on the switch
+PASS  ACCESS-BRANCH-02_GigabitEthernet1/0/2_access_vlan - Access VLAN 10 must exist on the switch
+PASS  ACCESS-BRANCH-02_GigabitEthernet1/0/24_access_vlan - Access VLAN 10 must exist on the switch
+PASS  link_hq-dist-a_two_endpoints - 2 interfaces; expected two endpoints in 10.0.0.0/30
+PASS  link_hq-dist-a_inventory_matches - Expected ['DIST-HQ-A:GigabitEthernet1/0/47', 'EDGE-HQ:GigabitEthernet0/0']; found ['DIST-HQ-A:GigabitEthernet1/0/47', 'EDGE-HQ:GigabitEthernet0/0']
+PASS  link_hq-dist-b_two_endpoints - 2 interfaces; expected two endpoints in 10.0.0.4/30
+PASS  link_hq-dist-b_inventory_matches - Expected ['DIST-HQ-A:GigabitEthernet1/0/48', 'EDGE-HQ:GigabitEthernet0/1']; found ['DIST-HQ-A:GigabitEthernet1/0/48', 'EDGE-HQ:GigabitEthernet0/1']
+PASS  link_hq-branch-01_two_endpoints - 2 interfaces; expected two endpoints in 10.0.12.0/30
+PASS  link_hq-branch-01_inventory_matches - Expected ['BRANCH-01:GigabitEthernet0/0', 'EDGE-HQ:GigabitEthernet0/2']; found ['BRANCH-01:GigabitEthernet0/0', 'EDGE-HQ:GigabitEthernet0/2']
+PASS  link_hq-branch-02_two_endpoints - 2 interfaces; expected two endpoints in 10.0.13.0/30
+PASS  link_hq-branch-02_inventory_matches - Expected ['BRANCH-02:GigabitEthernet0/0', 'EDGE-HQ:GigabitEthernet0/3']; found ['BRANCH-02:GigabitEthernet0/0', 'EDGE-HQ:GigabitEthernet0/3']
+PASS  link_hq-dist-b2_two_endpoints - 2 interfaces; expected two endpoints in 10.0.0.8/30
+PASS  link_hq-dist-b2_inventory_matches - Expected ['DIST-HQ-B:GigabitEthernet1/0/47', 'EDGE-HQ:GigabitEthernet0/5']; found ['DIST-HQ-B:GigabitEthernet1/0/47', 'EDGE-HQ:GigabitEthernet0/5']
+PASS  link_hq-dist-a2_two_endpoints - 2 interfaces; expected two endpoints in 10.0.0.12/30
+PASS  link_hq-dist-a2_inventory_matches - Expected ['DIST-HQ-B:GigabitEthernet1/0/48', 'EDGE-HQ:GigabitEthernet0/6']; found ['DIST-HQ-B:GigabitEthernet1/0/48', 'EDGE-HQ:GigabitEthernet0/6']
+PASS  all_interface_links_declared - Undeclared link IDs: []
+PASS  routed_subnets_non_overlapping - Overlapping subnet pairs: []
+PASS  hsrp_group_10_peer_consistency - 2 peers; subnets={'10.10.10.0/24'}; VIPs={'10.10.10.1'}
+PASS  hsrp_group_20_peer_consistency - 2 peers; subnets={'10.10.20.0/24'}; VIPs={'10.10.20.1'}
+PASS  hsrp_group_30_peer_consistency - 2 peers; subnets={'10.10.30.0/24'}; VIPs={'10.10.30.1'}
+
+Result: 130/130 checks passed

@@ -1,0 +1,8 @@
+Generated 7 device configurations in examples/generated-configs
+  examples/generated-configs/edge-hq.cfg
+  examples/generated-configs/branch-01.cfg
+  examples/generated-configs/branch-02.cfg
+  examples/generated-configs/dist-hq-a.cfg
+  examples/generated-configs/dist-hq-b.cfg
+  examples/generated-configs/access-branch-01.cfg
+  examples/generated-configs/access-branch-02.cfg

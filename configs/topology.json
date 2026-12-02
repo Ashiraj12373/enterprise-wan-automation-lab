@@ -1,0 +1,402 @@
+{
+  "project": "Three-site enterprise WAN",
+  "ospf_process_id": 10,
+  "devices": [
+    {
+      "name": "EDGE-HQ",
+      "kind": "router",
+      "router_id": "10.255.0.1",
+      "interfaces": [
+        {
+          "name": "GigabitEthernet0/0",
+          "description": "Routed uplink to DIST-HQ-A",
+          "address": "10.0.0.1/30",
+          "link_id": "hq-dist-a",
+          "ospf_area": 0
+        },
+        {
+          "name": "GigabitEthernet0/1",
+          "description": "Routed uplink to DIST-HQ-B",
+          "address": "10.0.0.5/30",
+          "link_id": "hq-dist-b",
+          "ospf_area": 0
+        },
+        {
+          "name": "GigabitEthernet0/2",
+          "description": "WAN to BRANCH-01",
+          "address": "10.0.12.1/30",
+          "link_id": "hq-branch-01",
+          "ospf_area": 0
+        },
+        {
+          "name": "GigabitEthernet0/3",
+          "description": "WAN to BRANCH-02",
+          "address": "10.0.13.1/30",
+          "link_id": "hq-branch-02",
+          "ospf_area": 0
+        },
+        {
+          "name": "GigabitEthernet0/4",
+          "description": "External eBGP peering to ISP",
+          "address": "198.51.100.2/30",
+          "external_link": true
+        },
+        {
+          "name": "GigabitEthernet0/5",
+          "description": "Routed uplink to DIST-HQ-B",
+          "address": "10.0.0.9/30",
+          "link_id": "hq-dist-b2",
+          "ospf_area": 0
+        },
+        {
+          "name": "GigabitEthernet0/6",
+          "description": "Routed uplink to DIST-HQ-B",
+          "address": "10.0.0.13/30",
+          "link_id": "hq-dist-a2",
+          "ospf_area": 0
+        }
+      ],
+      "ospf": true,
+      "bgp": {
+        "asn": 65010,
+        "neighbors": [
+          {
+            "ip": "198.51.100.1",
+            "remote_as": 64501,
+            "description": "UPSTREAM-ISP"
+          }
+        ],
+        "networks": [
+          "10.10.10.0/24",
+          "10.10.20.0/24",
+          "10.10.30.0/24",
+          "10.20.1.0/24",
+          "10.20.2.0/24"
+        ]
+      },
+      "access_lists": [
+        {
+          "name": "MGMT-SSH",
+          "type": "standard",
+          "permit": [
+            "203.0.113.10"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BRANCH-01",
+      "kind": "router",
+      "router_id": "10.255.0.11",
+      "interfaces": [
+        {
+          "name": "GigabitEthernet0/0",
+          "description": "WAN to EDGE-HQ",
+          "address": "10.0.12.2/30",
+          "link_id": "hq-branch-01",
+          "ospf_area": 0
+        },
+        {
+          "name": "GigabitEthernet0/1",
+          "description": "Branch user LAN",
+          "address": "10.20.1.1/24",
+          "ospf_area": 0,
+          "ospf_passive": true
+        }
+      ],
+      "ospf": true
+    },
+    {
+      "name": "BRANCH-02",
+      "kind": "router",
+      "router_id": "10.255.0.12",
+      "interfaces": [
+        {
+          "name": "GigabitEthernet0/0",
+          "description": "WAN to EDGE-HQ",
+          "address": "10.0.13.2/30",
+          "link_id": "hq-branch-02",
+          "ospf_area": 0
+        },
+        {
+          "name": "GigabitEthernet0/1",
+          "description": "Branch user LAN",
+          "address": "10.20.2.1/24",
+          "ospf_area": 0,
+          "ospf_passive": true
+        }
+      ],
+      "ospf": true
+    },
+    {
+      "name": "DIST-HQ-A",
+      "kind": "l3_switch",
+      "router_id": "10.255.0.2",
+      "interfaces": [
+        {
+          "name": "GigabitEthernet1/0/47",
+          "description": "Routed uplink to EDGE-HQ",
+          "address": "10.0.0.2/30",
+          "link_id": "hq-dist-a",
+          "ospf_area": 0
+        },
+        {
+          "name": "GigabitEthernet1/0/48",
+          "description": "Routed uplink to EDGE-HQ",
+          "address": "10.0.0.6/30",
+          "link_id": "hq-dist-b",
+          "ospf_area": 0
+        }
+      ],
+      "ospf": true,
+      "vlans": [
+        {
+          "id": 10,
+          "name": "CORPORATE"
+        },
+        {
+          "id": 20,
+          "name": "VOICE"
+        },
+        {
+          "id": 30,
+          "name": "SERVERS"
+        }
+      ],
+      "svis": [
+        {
+          "vlan_id": 10,
+          "address": "10.10.10.2/24",
+          "virtual_ip": "10.10.10.1",
+          "hsrp_group": 10,
+          "priority": 110,
+          "ospf_area": 0
+        },
+        {
+          "vlan_id": 20,
+          "address": "10.10.20.2/24",
+          "virtual_ip": "10.10.20.1",
+          "hsrp_group": 20,
+          "priority": 110,
+          "ospf_area": 0
+        },
+        {
+          "vlan_id": 30,
+          "address": "10.10.30.2/24",
+          "virtual_ip": "10.10.30.1",
+          "hsrp_group": 30,
+          "priority": 110,
+          "ospf_area": 0
+        }
+      ],
+      "trunks": [
+        {
+          "interface": "GigabitEthernet1/0/1",
+          "description": "Inter-distribution switch trunk",
+          "allowed_vlans": [
+            10,
+            20,
+            30
+          ]
+        },
+        {
+          "interface": "GigabitEthernet1/0/2",
+          "description": "Access-layer trunk uplink",
+          "allowed_vlans": [
+            10,
+            20,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DIST-HQ-B",
+      "kind": "l3_switch",
+      "router_id": "10.255.0.3",
+      "interfaces": [
+        {
+          "name": "GigabitEthernet1/0/47",
+          "description": "Routed uplink to EDGE-HQ",
+          "address": "10.0.0.10/30",
+          "link_id": "hq-dist-b2",
+          "ospf_area": 0
+        },
+        {
+          "name": "GigabitEthernet1/0/48",
+          "description": "Routed uplink to EDGE-HQ",
+          "address": "10.0.0.14/30",
+          "link_id": "hq-dist-a2",
+          "ospf_area": 0
+        }
+      ],
+      "ospf": true,
+      "vlans": [
+        {
+          "id": 10,
+          "name": "CORPORATE"
+        },
+        {
+          "id": 20,
+          "name": "VOICE"
+        },
+        {
+          "id": 30,
+          "name": "SERVERS"
+        }
+      ],
+      "svis": [
+        {
+          "vlan_id": 10,
+          "address": "10.10.10.3/24",
+          "virtual_ip": "10.10.10.1",
+          "hsrp_group": 10,
+          "priority": 100,
+          "ospf_area": 0
+        },
+        {
+          "vlan_id": 20,
+          "address": "10.10.20.3/24",
+          "virtual_ip": "10.10.20.1",
+          "hsrp_group": 20,
+          "priority": 100,
+          "ospf_area": 0
+        },
+        {
+          "vlan_id": 30,
+          "address": "10.10.30.3/24",
+          "virtual_ip": "10.10.30.1",
+          "hsrp_group": 30,
+          "priority": 100,
+          "ospf_area": 0
+        }
+      ],
+      "trunks": [
+        {
+          "interface": "GigabitEthernet1/0/1",
+          "description": "Inter-distribution switch trunk",
+          "allowed_vlans": [
+            10,
+            20,
+            30
+          ]
+        },
+        {
+          "interface": "GigabitEthernet1/0/2",
+          "description": "Access-layer trunk uplink",
+          "allowed_vlans": [
+            10,
+            20,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ACCESS-BRANCH-01",
+      "kind": "l2_switch",
+      "vlans": [
+        {
+          "id": 10,
+          "name": "CORPORATE"
+        }
+      ],
+      "trunks": [],
+      "access_ports": [
+        {
+          "interface": "GigabitEthernet1/0/1",
+          "vlan_id": 10,
+          "description": "User workstation"
+        },
+        {
+          "interface": "GigabitEthernet1/0/2",
+          "vlan_id": 10,
+          "description": "Printer or endpoint"
+        },
+        {
+          "interface": "GigabitEthernet1/0/24",
+          "vlan_id": 10,
+          "description": "Uplink to branch router"
+        }
+      ]
+    },
+    {
+      "name": "ACCESS-BRANCH-02",
+      "kind": "l2_switch",
+      "vlans": [
+        {
+          "id": 10,
+          "name": "CORPORATE"
+        }
+      ],
+      "trunks": [],
+      "access_ports": [
+        {
+          "interface": "GigabitEthernet1/0/1",
+          "vlan_id": 10,
+          "description": "User workstation"
+        },
+        {
+          "interface": "GigabitEthernet1/0/2",
+          "vlan_id": 10,
+          "description": "Printer or endpoint"
+        },
+        {
+          "interface": "GigabitEthernet1/0/24",
+          "vlan_id": 10,
+          "description": "Uplink to branch router"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "hq-dist-a",
+      "cidr": "10.0.0.0/30",
+      "endpoints": [
+        "EDGE-HQ:GigabitEthernet0/0",
+        "DIST-HQ-A:GigabitEthernet1/0/47"
+      ]
+    },
+    {
+      "id": "hq-dist-b",
+      "cidr": "10.0.0.4/30",
+      "endpoints": [
+        "EDGE-HQ:GigabitEthernet0/1",
+        "DIST-HQ-A:GigabitEthernet1/0/48"
+      ]
+    },
+    {
+      "id": "hq-branch-01",
+      "cidr": "10.0.12.0/30",
+      "endpoints": [
+        "EDGE-HQ:GigabitEthernet0/2",
+        "BRANCH-01:GigabitEthernet0/0"
+      ]
+    },
+    {
+      "id": "hq-branch-02",
+      "cidr": "10.0.13.0/30",
+      "endpoints": [
+        "EDGE-HQ:GigabitEthernet0/3",
+        "BRANCH-02:GigabitEthernet0/0"
+      ]
+    },
+    {
+      "id": "hq-dist-b2",
+      "cidr": "10.0.0.8/30",
+      "endpoints": [
+        "EDGE-HQ:GigabitEthernet0/5",
+        "DIST-HQ-B:GigabitEthernet1/0/47"
+      ]
+    },
+    {
+      "id": "hq-dist-a2",
+      "cidr": "10.0.0.12/30",
+      "endpoints": [
+        "EDGE-HQ:GigabitEthernet0/6",
+        "DIST-HQ-B:GigabitEthernet1/0/48"
+      ]
+    }
+  ]
+}

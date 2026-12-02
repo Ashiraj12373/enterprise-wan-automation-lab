@@ -1,0 +1,24 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.65", fontname="Arial", label="Three-Site Enterprise WAN Lab", labelloc=t, fontsize=20];
+  node [shape=box, style="rounded,filled", fillcolor="#eef4ff", color="#46628a", fontname="Arial", fontsize=10, margin="0.14,0.10"];
+  edge [color="#52657d", fontname="Arial", fontsize=9, arrowsize=0.7];
+  ISP [label="Upstream ISP\neBGP AS 64501", fillcolor="#fff1d6"];
+  HQEDGE [label="EDGE-HQ\nCisco IOS Router\nOSPF + eBGP"];
+  DSTA [label="DIST-HQ-A\nL3 Catalyst\nHSRP Active"];
+  DSTB [label="DIST-HQ-B\nL3 Catalyst\nHSRP Standby"];
+  BR1 [label="BRANCH-01\nWAN Router\nOSPF"];
+  BR2 [label="BRANCH-02\nWAN Router\nOSPF"];
+  ACC1 [label="ACCESS-BRANCH-01\nLayer 2 Switch\nVLAN 10 / 20"];
+  ACC2 [label="ACCESS-BRANCH-02\nLayer 2 Switch\nVLAN 10 / 20"];
+  HQ [label="HQ VLANs\n10 Corporate · 20 Voice\n30 Servers", fillcolor="#e5f7ee"];
+  ISP -> HQEDGE [label="198.51.100.0/30"];
+  HQEDGE -> DSTA [label="10.0.0.0/30"];
+  HQEDGE -> DSTB [label="10.0.0.8/30 + 10.0.0.12/30"];
+  DSTA -> DSTB [dir=both, label="802.1Q / HSRP peer"];
+  DSTA -> HQ;
+  DSTB -> HQ;
+  HQEDGE -> BR1 [label="10.0.12.0/30"];
+  HQEDGE -> BR2 [label="10.0.13.0/30"];
+  BR1 -> ACC1 [label="10.20.1.0/24"];
+  BR2 -> ACC2 [label="10.20.2.0/24"];
+}

@@ -1,0 +1,100 @@
+PASS  EDGE-HQ:config_exists - examples/generated-configs/edge-hq.cfg
+PASS  EDGE-HQ:hostname - Hostname stanza present
+PASS  EDGE-HQ:GigabitEthernet0/0:present - Expected interface stanza
+PASS  EDGE-HQ:GigabitEthernet0/0:ospf - OSPF enabled on the expected interface
+PASS  EDGE-HQ:GigabitEthernet0/1:present - Expected interface stanza
+PASS  EDGE-HQ:GigabitEthernet0/1:ospf - OSPF enabled on the expected interface
+PASS  EDGE-HQ:GigabitEthernet0/2:present - Expected interface stanza
+PASS  EDGE-HQ:GigabitEthernet0/2:ospf - OSPF enabled on the expected interface
+PASS  EDGE-HQ:GigabitEthernet0/3:present - Expected interface stanza
+PASS  EDGE-HQ:GigabitEthernet0/3:ospf - OSPF enabled on the expected interface
+PASS  EDGE-HQ:GigabitEthernet0/4:present - Expected interface stanza
+PASS  EDGE-HQ:GigabitEthernet0/5:present - Expected interface stanza
+PASS  EDGE-HQ:GigabitEthernet0/5:ospf - OSPF enabled on the expected interface
+PASS  EDGE-HQ:GigabitEthernet0/6:present - Expected interface stanza
+PASS  EDGE-HQ:GigabitEthernet0/6:ospf - OSPF enabled on the expected interface
+PASS  EDGE-HQ:ospf - OSPF process present
+PASS  EDGE-HQ:bgp:198.51.100.1 - BGP neighbor and remote ASN present
+PASS  EDGE-HQ:bgp-prefix:10.10.10.0/24 - BGP advertised prefix present
+PASS  EDGE-HQ:bgp-prefix:10.10.20.0/24 - BGP advertised prefix present
+PASS  EDGE-HQ:bgp-prefix:10.10.30.0/24 - BGP advertised prefix present
+PASS  EDGE-HQ:bgp-prefix:10.20.1.0/24 - BGP advertised prefix present
+PASS  EDGE-HQ:bgp-prefix:10.20.2.0/24 - BGP advertised prefix present
+PASS  BRANCH-01:config_exists - examples/generated-configs/branch-01.cfg
+PASS  BRANCH-01:hostname - Hostname stanza present
+PASS  BRANCH-01:GigabitEthernet0/0:present - Expected interface stanza
+PASS  BRANCH-01:GigabitEthernet0/0:ospf - OSPF enabled on the expected interface
+PASS  BRANCH-01:GigabitEthernet0/1:present - Expected interface stanza
+PASS  BRANCH-01:GigabitEthernet0/1:ospf - OSPF enabled on the expected interface
+PASS  BRANCH-01:ospf - OSPF process present
+PASS  BRANCH-02:config_exists - examples/generated-configs/branch-02.cfg
+PASS  BRANCH-02:hostname - Hostname stanza present
+PASS  BRANCH-02:GigabitEthernet0/0:present - Expected interface stanza
+PASS  BRANCH-02:GigabitEthernet0/0:ospf - OSPF enabled on the expected interface
+PASS  BRANCH-02:GigabitEthernet0/1:present - Expected interface stanza
+PASS  BRANCH-02:GigabitEthernet0/1:ospf - OSPF enabled on the expected interface
+PASS  BRANCH-02:ospf - OSPF process present
+PASS  DIST-HQ-A:config_exists - examples/generated-configs/dist-hq-a.cfg
+PASS  DIST-HQ-A:hostname - Hostname stanza present
+PASS  DIST-HQ-A:GigabitEthernet1/0/47:present - Expected interface stanza
+PASS  DIST-HQ-A:GigabitEthernet1/0/47:ospf - OSPF enabled on the expected interface
+PASS  DIST-HQ-A:GigabitEthernet1/0/48:present - Expected interface stanza
+PASS  DIST-HQ-A:GigabitEthernet1/0/48:ospf - OSPF enabled on the expected interface
+PASS  DIST-HQ-A:ospf - OSPF process present
+PASS  DIST-HQ-A:hsrp:10:vip - HSRP VIP present on the SVI
+PASS  DIST-HQ-A:hsrp:10:preempt - HSRP preempt present on the SVI
+PASS  DIST-HQ-A:hsrp:10:priority - HSRP priority matches the inventory
+PASS  DIST-HQ-A:Vlan10:ospf - OSPF enabled on the expected SVI
+PASS  DIST-HQ-A:hsrp:20:vip - HSRP VIP present on the SVI
+PASS  DIST-HQ-A:hsrp:20:preempt - HSRP preempt present on the SVI
+PASS  DIST-HQ-A:hsrp:20:priority - HSRP priority matches the inventory
+PASS  DIST-HQ-A:Vlan20:ospf - OSPF enabled on the expected SVI
+PASS  DIST-HQ-A:hsrp:30:vip - HSRP VIP present on the SVI
+PASS  DIST-HQ-A:hsrp:30:preempt - HSRP preempt present on the SVI
+PASS  DIST-HQ-A:hsrp:30:priority - HSRP priority matches the inventory
+PASS  DIST-HQ-A:Vlan30:ospf - OSPF enabled on the expected SVI
+PASS  DIST-HQ-A:trunk:GigabitEthernet1/0/1:mode - Trunk mode configured
+PASS  DIST-HQ-A:trunk:GigabitEthernet1/0/1:allow-list - Trunk VLAN allow-list present
+PASS  DIST-HQ-A:trunk:GigabitEthernet1/0/2:mode - Trunk mode configured
+PASS  DIST-HQ-A:trunk:GigabitEthernet1/0/2:allow-list - Trunk VLAN allow-list present
+PASS  DIST-HQ-B:config_exists - examples/generated-configs/dist-hq-b.cfg
+PASS  DIST-HQ-B:hostname - Hostname stanza present
+PASS  DIST-HQ-B:GigabitEthernet1/0/47:present - Expected interface stanza
+PASS  DIST-HQ-B:GigabitEthernet1/0/47:ospf - OSPF enabled on the expected interface
+PASS  DIST-HQ-B:GigabitEthernet1/0/48:present - Expected interface stanza
+PASS  DIST-HQ-B:GigabitEthernet1/0/48:ospf - OSPF enabled on the expected interface
+PASS  DIST-HQ-B:ospf - OSPF process present
+PASS  DIST-HQ-B:hsrp:10:vip - HSRP VIP present on the SVI
+PASS  DIST-HQ-B:hsrp:10:preempt - HSRP preempt present on the SVI
+PASS  DIST-HQ-B:hsrp:10:priority - HSRP priority matches the inventory
+PASS  DIST-HQ-B:Vlan10:ospf - OSPF enabled on the expected SVI
+PASS  DIST-HQ-B:hsrp:20:vip - HSRP VIP present on the SVI
+PASS  DIST-HQ-B:hsrp:20:preempt - HSRP preempt present on the SVI
+PASS  DIST-HQ-B:hsrp:20:priority - HSRP priority matches the inventory
+PASS  DIST-HQ-B:Vlan20:ospf - OSPF enabled on the expected SVI
+PASS  DIST-HQ-B:hsrp:30:vip - HSRP VIP present on the SVI
+PASS  DIST-HQ-B:hsrp:30:preempt - HSRP preempt present on the SVI
+PASS  DIST-HQ-B:hsrp:30:priority - HSRP priority matches the inventory
+PASS  DIST-HQ-B:Vlan30:ospf - OSPF enabled on the expected SVI
+PASS  DIST-HQ-B:trunk:GigabitEthernet1/0/1:mode - Trunk mode configured
+PASS  DIST-HQ-B:trunk:GigabitEthernet1/0/1:allow-list - Trunk VLAN allow-list present
+PASS  DIST-HQ-B:trunk:GigabitEthernet1/0/2:mode - Trunk mode configured
+PASS  DIST-HQ-B:trunk:GigabitEthernet1/0/2:allow-list - Trunk VLAN allow-list present
+PASS  ACCESS-BRANCH-01:config_exists - examples/generated-configs/access-branch-01.cfg
+PASS  ACCESS-BRANCH-01:hostname - Hostname stanza present
+PASS  ACCESS-BRANCH-01:access:GigabitEthernet1/0/1:mode - Access mode configured
+PASS  ACCESS-BRANCH-01:access:GigabitEthernet1/0/1:vlan - Access VLAN matches the inventory
+PASS  ACCESS-BRANCH-01:access:GigabitEthernet1/0/2:mode - Access mode configured
+PASS  ACCESS-BRANCH-01:access:GigabitEthernet1/0/2:vlan - Access VLAN matches the inventory
+PASS  ACCESS-BRANCH-01:access:GigabitEthernet1/0/24:mode - Access mode configured
+PASS  ACCESS-BRANCH-01:access:GigabitEthernet1/0/24:vlan - Access VLAN matches the inventory
+PASS  ACCESS-BRANCH-02:config_exists - examples/generated-configs/access-branch-02.cfg
+PASS  ACCESS-BRANCH-02:hostname - Hostname stanza present
+PASS  ACCESS-BRANCH-02:access:GigabitEthernet1/0/1:mode - Access mode configured
+PASS  ACCESS-BRANCH-02:access:GigabitEthernet1/0/1:vlan - Access VLAN matches the inventory
+PASS  ACCESS-BRANCH-02:access:GigabitEthernet1/0/2:mode - Access mode configured
+PASS  ACCESS-BRANCH-02:access:GigabitEthernet1/0/2:vlan - Access VLAN matches the inventory
+PASS  ACCESS-BRANCH-02:access:GigabitEthernet1/0/24:mode - Access mode configured
+PASS  ACCESS-BRANCH-02:access:GigabitEthernet1/0/24:vlan - Access VLAN matches the inventory
+
+Result: 98/98 configuration assertions passed
